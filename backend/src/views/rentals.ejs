@@ -1,0 +1,9 @@
+<h2 class="text-xl font-semibold mb-4">Twoje wypożyczenia</h2>
+<ul class="space-y-2">
+  <% rentals.forEach(rental => { %>
+    <li class="p-3 bg-white shadow rounded">
+      <%= rental.song.title %> - <%= rental.song.artist %> 
+      (od: <%= rental.rentedAt.toDateString() %>)
+    </li>
+  <% }) %>
+</ul>

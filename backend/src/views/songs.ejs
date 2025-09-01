@@ -1,0 +1,12 @@
+<h2 class="text-xl font-semibold mb-4">Lista piosenek</h2>
+<ul class="space-y-2">
+  <% songs.forEach(song => { %>
+    <li class="p-3 bg-white shadow rounded flex justify-between">
+      <span><%= song.title %> - <%= song.artist %></span>
+      <form action="/rentals/rent" method="POST">
+        <input type="hidden" name="songId" value="<%= song.id %>"/>
+        <button class="bg-blue-500 text-white px-3 py-1 rounded">Wypożycz</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>

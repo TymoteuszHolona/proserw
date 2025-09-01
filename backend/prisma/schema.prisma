@@ -1,0 +1,51 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String?
+  name      String?
+  createdAt DateTime @default(now())
+  rentals   Rental[]
+  wishlist  WishlistItem[]
+}
+
+model Song {
+  id          Int      @id @default(autoincrement())
+  title       String
+  artist      String
+  album       String?
+  genre       String?
+  durationSec Int?
+  createdAt   DateTime @default(now())
+  available   Boolean  @default(true)
+  rentals     Rental[]
+  wishlist    WishlistItem[]
+}
+
+model Rental {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     Int
+  song       Song     @relation(fields: [songId], references: [id])
+  songId     Int
+  rentedAt   DateTime @default(now())
+  dueAt      DateTime
+  returnedAt DateTime?
+}
+
+model WishlistItem {
+  id     Int   @id @default(autoincrement())
+  user   User  @relation(fields: [userId], references: [id])
+  userId Int
+  song   Song  @relation(fields: [songId], references: [id])
+  songId Int
+  note   String?
+}
